@@ -1,0 +1,9 @@
+TAREA DE LA LECCION 16 - LINQ Y TRABAJO CON COLECCIONES
+
+1. Abre LinqInventario.slnx en Visual Studio 2026 con .NET 10 instalado.
+2. Ejecuta con Ctrl+F5 para ver la salida de consola.
+3. Program.cs contiene la solucion de los cinco ejercicios.
+4. Producto.cs define la clase utilizada en la lista.
+5. Respuestas_para_entregar.txt contiene las respuestas breves para la pagina HTML de la leccion.
+
+Los ocho productos y sus precios son ejemplos creados para resolver la tarea, ya que la leccion no proporciona una lista de productos.

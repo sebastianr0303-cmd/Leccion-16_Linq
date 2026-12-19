@@ -1,0 +1,56 @@
+TAREA - LECCION 16: LINQ Y TRABAJO CON COLECCIONES
+
+Nota: Los datos de productos no aparecen en el documento de la leccion.
+Para realizar los ejercicios, se creo una lista de ocho productos de ejemplo.
+
+1. PRODUCTOS CON PRECIO MAYOR DE RD$1,000
+Consulta: productos.Where(p => p.Precio > 1000).Select(p => p.Nombre).ToList();
+Resultado: Laptop, Monitor, Mochila, Audifonos.
+
+2. PRODUCTOS ORDENADOS POR PRECIO (MAYOR A MENOR)
+Laptop - RD$35,000.00
+Monitor - RD$8,500.00
+Audifonos - RD$2,200.00
+Mochila - RD$1,500.00
+Teclado - RD$950.00
+Mouse - RD$600.00
+Resma de papel - RD$450.00
+Cuaderno - RD$120.00
+Producto mas caro: Laptop. Se obtiene con OrderByDescending y FirstOrDefault.
+
+3. DATOS DEL INVENTARIO
+Cantidad de productos diferentes: 8.
+Cantidad total de unidades disponibles: 58.
+Valor total del inventario: RD$131,450.00.
+Precio promedio de los productos: RD$6,165.00.
+El valor total se calcula multiplicando el precio por la cantidad de cada producto y sumando los resultados.
+
+4. EXPLICACION DE LOS CONCEPTOS
+Una expresion lambda es una forma corta de escribir una funcion o una condicion, sin darle un nombre.
+Ejemplo: p => p.Precio > 1000 indica que se quieren los productos con precio mayor de 1000.
+
+Where sirve para filtrar la lista y dejar solo los productos que cumplen una condicion.
+Ejemplo: productos.Where(p => p.Precio < 1000).
+
+Select sirve para escoger o transformar la informacion de cada producto.
+Ejemplo: productos.Select(p => p.Nombre.ToUpper()).
+
+Any sirve para comprobar si por lo menos un producto cumple una condicion y devuelve True o False.
+Ejemplo: productos.Any(p => p.Cantidad == 0).
+
+Diferencia: Where devuelve los elementos filtrados; Select devuelve datos transformados; Any responde si existe algun elemento que cumpla la condicion.
+
+5. AGRUPACION POR CATEGORIA
+Electronica: 4 productos; valor RD$106,250.00.
+Accesorios: 2 productos; valor RD$19,200.00.
+Papeleria: 2 productos; valor RD$6,000.00.
+
+Consulta con GroupBy:
+var grupos = productos.GroupBy(p => p.Categoria);
+
+La misma agrupacion con sintaxis de consulta:
+var consulta = from p in productos
+               group p by p.Categoria into g
+               select g;
+
+En cada grupo, Count() cuenta los productos y Sum() calcula el valor total del inventario de la categoria.
